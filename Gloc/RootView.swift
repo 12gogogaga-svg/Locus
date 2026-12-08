@@ -36,7 +36,7 @@ struct RootView: View {
                         .font(.footnote)
                         .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .glassEffect(.regular.tint(Color.red.opacity(0.35)), in: RoundedRectangle(cornerRadius: 18))
+                        .glassBox(RoundedRectangle(cornerRadius: 18), tint: Color.red.opacity(0.35))
                         .onTapGesture { engine.errorText = nil }
                 }
                 if joystickOn && engine.phase == .live {
@@ -271,6 +271,6 @@ struct RootView: View {
         VStack(alignment: .leading, spacing: 12) { content() }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 28))
+            .glassBox(RoundedRectangle(cornerRadius: 28))
     }
 }

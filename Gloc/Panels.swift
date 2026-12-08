@@ -36,7 +36,7 @@ struct JoystickPanel: View {
             .frame(height: radius * 2 + 8)
         }
         .padding(14)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 28))
+        .glassBox(RoundedRectangle(cornerRadius: 28))
     }
 }
 
