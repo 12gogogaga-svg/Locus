@@ -33,6 +33,7 @@ final class LocationEngine: ObservableObject {
     private var tickCount = 0
     private var lastTickAt: Date?
     private var retrying = false
+    private var settleUntilTick = 0
 
     // Joystick: x = east, y = north, each -1...1
     var joystick = CGVector.zero
@@ -109,6 +110,7 @@ final class LocationEngine: ObservableObject {
             startedAt = Date()
             elapsed = 0
         }
+        settleUntilTick = tickCount + 20   // re-send the spot for ~10 s so the phone stops flipping back
         phase = .live
         status = "Location set"
         keepAlive.start()
@@ -274,7 +276,7 @@ final class LocationEngine: ObservableObject {
             let step = pace.speed * dt
             here = Geo.offset(here, east: Double(v.dx) * step, north: Double(v.dy) * step)
             push(here)
-        } else if tickCount % 16 == 0 {
+        } else if tickCount < settleUntilTick || tickCount % 16 == 0 {
             // Re-send the current spot every 8 s, like Locus does, so it stays put.
             push(here)
         }

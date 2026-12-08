@@ -22,8 +22,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.gloc.app
         PRODUCT_NAME: Gloc
-        MARKETING_VERSION: "0.6.0"
-        CURRENT_PROJECT_VERSION: "6"
+        MARKETING_VERSION: "0.6.2"
+        CURRENT_PROJECT_VERSION: "7"
         INFOPLIST_FILE: Gloc/Info.plist
         GENERATE_INFOPLIST_FILE: false
         TARGETED_DEVICE_FAMILY: "1"

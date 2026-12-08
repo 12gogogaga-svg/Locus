@@ -205,7 +205,10 @@ struct RootView: View {
                         Text(p.label).font(.subheadline).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Button { pin = nil } label: { Image(systemName: "xmark.circle.fill").font(.title2) }
+                    Button { pin = nil } label: {
+                        Image(systemName: "xmark.circle.fill").font(.title2)
+                            .padding(8).contentShape(Circle())
+                    }
                 }
                 Button {
                     Task { await engine.move(to: p); pin = nil; zoom(to: p) }
@@ -272,5 +275,8 @@ struct RootView: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .glassBox(RoundedRectangle(cornerRadius: 28))
+            // The card swallows taps so they never fall through and drop a pin on the map.
+            .contentShape(RoundedRectangle(cornerRadius: 28))
+            .onTapGesture {}
     }
 }
